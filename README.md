@@ -127,3 +127,5 @@ Harmonic Score graphs highlight the best-performing combinations in terms of bal
 - **Son Minhyeok**
 - **Lee Chaerin**
 - Supervisor: **Prof. Shim Jaewoong**
+
+> **Son Minhyeok** was the main contributor, taking primary responsibility for data preprocessing, model implementation, application of knowledge distillation and calibration techniques, as well as leading all experiments and result analyses.
