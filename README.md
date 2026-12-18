@@ -1,8 +1,8 @@
-# **Optimal Combination of Knowledge Distillation and Calibration Techniques for Reliable AI Models**
+# Optimal Combination of Knowledge Distillation and Calibration Techniques for Reliable AI Models
 
 ---
 
-## 📌 **Overview**
+## Overview
 
 This project presents an in-depth study on the combination of **Knowledge Distillation (KD)** and **Calibration Techniques** to optimize accuracy and reliability in deep learning models, especially in **Class Imbalance** environments. The research identifies the most effective pairings of KD methods and Calibration strategies to maintain high prediction performance while ensuring reliable confidence scores.
 
@@ -15,9 +15,9 @@ The experimental results demonstrate that the combination of **Contrastive Repre
 
 ---
 
-## 🛠 **Key Features**
+## Key Features
 
-### **Knowledge Distillation Methods**
+### Knowledge Distillation Methods
 1. **Vanilla Knowledge Distillation (Vanilla KD):** 
    - The basic KD method that transfers soft logits from the teacher model to the student model.
 2. **Contrastive Representation Distillation (CRD):**
@@ -27,7 +27,7 @@ The experimental results demonstrate that the combination of **Contrastive Repre
 4. **Attention Transfer (AT):**
    - Transfers the attention maps of the teacher model to the student model to align focus regions.
 
-### **Calibration Techniques**
+### Calibration Techniques
 1. **Adaptive Label Smoothing (ALS):**
    - Dynamically adjusts the smoothing factor based on class imbalance to improve confidence calibration.
 2. **Confidence Penalty (CP):**
@@ -39,36 +39,36 @@ The experimental results demonstrate that the combination of **Contrastive Repre
 
 ---
 
-## 📊 **Experimental Setup**
+## Experimental Setup
 
-### **Datasets**
+### Datasets
 The experiments are conducted on two standard benchmark datasets:
 - **CIFAR-10**: 10-class image dataset with 50,000 training and 10,000 test images.
 - **CIFAR-100**: 100-class image dataset with 50,000 training and 10,000 test images.
 
-### **Class Imbalance Simulation**
+### Class Imbalance Simulation
 Class imbalance is introduced by simulating two levels of imbalance:
 - **Imbalance Factor (IF) = 50**: The most frequent class contains 50 times more samples than the least frequent class.
 - **Imbalance Factor (IF) = 100**: The imbalance ratio is increased to 100:1.
 
-### **Models**
+### Models
 - **Teacher Model**: ResNet-50
 - **Student Model**: ResNet-18
 
-### **Evaluation Metrics**
+### Evaluation Metrics
 1. **Accuracy (ACC):** Measures overall classification performance.
 2. **Expected Calibration Error (ECE):** Evaluates the alignment between predicted confidence and actual accuracy.
 3. **Harmonic Score:** Combines ACC and 1-ECE to balance performance and reliability.
    
 ---
 
-## 📊 **Results and Analysis**
+## Results and Analysis
 
-### **1. Overall Performance**
+### 1. Overall Performance
 - A total of **128 combinations** of KD and Calibration techniques were evaluated.
 - **Top-performing combinations** are identified based on Harmonic Score.
 
-#### **CIFAR-10 Results**
+#### CIFAR-10 Results
 | KD Method | Teacher Calibration | Student Calibration | Mixup | ACC (%) | ECE | Harmonic Score |
 |-----------|---------------------|----------------------|-------|---------|-----|----------------|
 | CRD       | Balanced Softmax    | Balanced Softmax     | True  | 79.60   | 0.0819 | 1.0000         |
@@ -76,7 +76,7 @@ Class imbalance is introduced by simulating two levels of imbalance:
 
 - **Key Observation**: CRD combined with **Balanced Softmax** achieves the highest performance, balancing accuracy and calibration effectively.
 
-#### **CIFAR-100 Results**
+#### CIFAR-100 Results
 | KD Method | Teacher Calibration | Student Calibration | Mixup | ACC (%) | ECE | Harmonic Score |
 |-----------|---------------------|----------------------|-------|---------|-----|----------------|
 | CRD       | Balanced Softmax    | Balanced Softmax     | True  | 43.75   | 0.1488 | 0.8561         |
@@ -84,7 +84,7 @@ Class imbalance is introduced by simulating two levels of imbalance:
 
 - **Key Observation**: Balanced Softmax proves robust even with a high imbalance factor and complex dataset.
 
-### **2. Trade-off Between Accuracy and Calibration**
+### 2. Trade-off Between Accuracy and Calibration
 The **Harmonic Score** serves as an effective metric to balance accuracy (ACC) and calibration error (ECE). 
 - **Higher ACC** reflects better classification performance.
 - **Lower ECE** indicates improved confidence alignment.
@@ -94,19 +94,19 @@ For instance:
 - CRD + Balanced Softmax achieves **ACC = 79.60%** and **ECE = 0.0819**, resulting in a Harmonic Score of **1.0000**.
 - In contrast, methods like Vanilla KD with ALS show significant trade-offs, where improvements in calibration often lead to reduced accuracy.
 
-### **3. Impact of Calibration Techniques**
+### 3. Impact of Calibration Techniques
 - **Balanced Softmax** consistently outperforms other calibration techniques in reducing the impact of class imbalance.
 - **ALS** improves model generalization but underperforms in calibration for extreme imbalance scenarios.
 
-### **4. Influence of Knowledge Distillation Methods**
+### 4. Influence of Knowledge Distillation Methods
 - **Contrastive Representation Distillation (CRD)** achieves the best balance between performance and reliability.
 - **Vanilla KD** underperforms compared to advanced KD techniques like CRD and RKD.
 
 ---
 
-## 📈 **Visualizations**
+## Visualizations
 
-### **1. ACC vs ECE Plots**
+### 1. ACC vs ECE Plots
 ACC vs. ECE plots clearly demonstrate the trade-off between accuracy and calibration for each combination.
 
 ![output_10_50](https://github.com/user-attachments/assets/d5cd2270-24d0-4ee1-9f11-91f45bc221d3)
@@ -114,7 +114,7 @@ ACC vs. ECE plots clearly demonstrate the trade-off between accuracy and calibra
 ![output_100_50](https://github.com/user-attachments/assets/5fccdca2-548b-49a6-bd3a-588a60f16e92)
 ![output_100_100](https://github.com/user-attachments/assets/23dac0e2-eb0d-4c0e-a6d7-97aae4d1026f)
 
-### **2. Harmonic Score Analysis**
+### 2. Harmonic Score Analysis
 Harmonic Score graphs highlight the best-performing combinations in terms of balancing accuracy and reliability.
 ![cal_10_50](https://github.com/user-attachments/assets/85b6c6a7-8a5a-476a-a9af-0c1ffb146c7a)
 ![cal_10_100](https://github.com/user-attachments/assets/22a6cab2-8aa8-4faf-ac1d-ce3411086775)
@@ -123,7 +123,7 @@ Harmonic Score graphs highlight the best-performing combinations in terms of bal
 
 ---
 
-## 🤝 **Contributors**
+## Contributors
 - **Son Minhyeok**
 - **Lee Chaerin**
 - Supervisor: **Prof. Shim Jaewoong**
